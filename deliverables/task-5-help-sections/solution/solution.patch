@@ -1,0 +1,55 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..fec5def 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1047,6 +1047,7 @@ class Command:
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        help_section: str | None = None,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+@@ -1076,6 +1077,9 @@ class Command:
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++        #: Name of the help section this command is listed under in a
++        #: group's help, or ``None`` for the default "Commands" section.
++        self.help_section = help_section
+ 
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+@@ -1994,14 +1998,27 @@ class Group(Command):
+         if len(commands):
+             limit = formatter.width - 6 - max(len(cmd[0]) for cmd in commands)
+ 
+-            rows = []
++            sections: list[tuple[str, list[tuple[str, str]]]] = []
++            section_index: dict[str, int] = {}
++
+             for subcommand, cmd in commands:
++                title = cmd.help_section or _("Commands")
+                 help = cmd.get_short_help_str(limit)
+-                rows.append((subcommand, help))
+ 
+-            if rows:
+-                with formatter.section(_("Commands")):
+-                    formatter.write_dl(rows)
++                if title not in section_index:
++                    section_index[title] = len(sections)
++                    sections.append((title, []))
++
++                sections[section_index[title]][1].append((subcommand, help))
++
++            # The default "Commands" section always comes first; the
++            # named sections keep their first-appearance order.
++            sections.sort(key=lambda item: item[0] != _("Commands"))
++
++            for title, rows in sections:
++                if rows:
++                    with formatter.section(title):
++                        formatter.write_dl(rows)
+ 
+     def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+         if not args and self.no_args_is_help and not ctx.resilient_parsing:

@@ -1,0 +1,5 @@
+[
+  "tests/test_commands.py::test_other_command_invoke",
+  "tests/test_commands.py::test_other_command_forward",
+  "tests/test_commands.py::test_command_no_args_is_help"
+]

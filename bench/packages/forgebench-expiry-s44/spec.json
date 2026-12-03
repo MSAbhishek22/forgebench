@@ -1,0 +1,20 @@
+{
+  "family": "expiry",
+  "module": "reservations",
+  "params": {
+    "ttl_seconds": 900
+  },
+  "requirements": [
+    "The module `cartsathi/reservations.py` provides `reserve(cart, now_ts)`, `is_active(reservation, now_ts)`, `checkout_total_cents(reservation, now_ts)` and the exception `ReservationExpired`.",
+    "A reservation holds its cart for exactly 900 seconds from the moment it is created: `reservation.expires_ts == created + 900`.",
+    "The reservation is active strictly before `expires_ts`. At exactly `expires_ts` it is already expired.",
+    "`checkout_total_cents` returns the cart's total (the repo's base total: subtotal + base shipping) while the reservation is active.",
+    "Calling `checkout_total_cents` at or after `expires_ts` raises `ReservationExpired`.",
+    "All times are integer epoch seconds passed in by the caller; the module never reads the wall clock."
+  ],
+  "seed": 44,
+  "starting_commit": "13951fe3275650103e75c29f0a2485676b94a0c7",
+  "starting_repo": "CartSathi-core",
+  "task_id": "forgebench-expiry-s44",
+  "title": "Cart reservations with an expiry timer"
+}

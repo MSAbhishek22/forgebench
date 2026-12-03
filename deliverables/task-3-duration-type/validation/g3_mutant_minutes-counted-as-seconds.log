@@ -1,0 +1,29 @@
+F.......F.                                                               [100%]
+=================================== FAILURES ===================================
+_________________________ test_compound_hours_minutes __________________________
+
+    def test_compound_hours_minutes():
+        result = run(["--wait", "1h30m"])
+        assert result.exit_code == 0, result.output
+>       assert result.output.strip() == "5400.0"
+E       AssertionError: assert '3630.0' == '5400.0'
+E         
+E         - 5400.0
+E         + 3630.0
+
+tests/test_forgebench_duration_type.py:24: AssertionError
+_____________________________ test_convert_direct ______________________________
+
+    def test_convert_direct():
+>       assert click.DURATION.convert("2m", None, None) == timedelta(seconds=120)
+E       AssertionError: assert datetime.timedelta(seconds=2) == datetime.timedelta(seconds=120)
+E        +  where datetime.timedelta(seconds=2) = convert('2m', None, None)
+E        +    where convert = Duration().convert
+E        +      where Duration() = click.DURATION
+E        +  and   datetime.timedelta(seconds=120) = timedelta(seconds=120)
+
+tests/test_forgebench_duration_type.py:69: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_forgebench_duration_type.py::test_compound_hours_minutes - ...
+FAILED tests/test_forgebench_duration_type.py::test_convert_direct - Assertio...
+2 failed, 8 passed in 0.12s

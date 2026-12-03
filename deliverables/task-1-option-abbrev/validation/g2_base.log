@@ -1,0 +1,59 @@
+FFFFF....                                                                [100%]
+=================================== FAILURES ===================================
+___________________________ test_prefix_value_option ___________________________
+
+    def test_prefix_value_option():
+        result = run(make_cli(), ["--col", "blue"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'allow_option_abbrev'")>.exit_code
+
+tests/test_forgebench_option_abbrev.py:23: AssertionError
+___________________________ test_prefix_with_equals ____________________________
+
+    def test_prefix_with_equals():
+        result = run(make_cli(), ["--col=green"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'allow_option_abbrev'")>.exit_code
+
+tests/test_forgebench_option_abbrev.py:29: AssertionError
+____________________________ test_prefix_int_option ____________________________
+
+    def test_prefix_int_option():
+        result = run(make_cli(), ["--cou", "3"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'allow_option_abbrev'")>.exit_code
+
+tests/test_forgebench_option_abbrev.py:35: AssertionError
+_______________________________ test_prefix_flag _______________________________
+
+    def test_prefix_flag():
+        result = run(make_cli(), ["--verb"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'allow_option_abbrev'")>.exit_code
+
+tests/test_forgebench_option_abbrev.py:41: AssertionError
+______________ test_ambiguous_prefix_errors_and_names_candidates _______________
+
+    def test_ambiguous_prefix_errors_and_names_candidates():
+        result = run(make_cli(), ["--co", "x"])
+>       assert result.exit_code == 2, result.output
+E       AssertionError: 
+E       assert 1 == 2
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'allow_option_abbrev'")>.exit_code
+
+tests/test_forgebench_option_abbrev.py:47: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_forgebench_option_abbrev.py::test_prefix_value_option - Ass...
+FAILED tests/test_forgebench_option_abbrev.py::test_prefix_with_equals - Asse...
+FAILED tests/test_forgebench_option_abbrev.py::test_prefix_int_option - Asser...
+FAILED tests/test_forgebench_option_abbrev.py::test_prefix_flag - AssertionEr...
+FAILED tests/test_forgebench_option_abbrev.py::test_ambiguous_prefix_errors_and_names_candidates
+5 failed, 4 passed in 0.72s

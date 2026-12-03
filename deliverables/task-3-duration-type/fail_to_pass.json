@@ -1,0 +1,12 @@
+[
+  "tests/test_forgebench_duration_type.py::test_compound_hours_minutes",
+  "tests/test_forgebench_duration_type.py::test_days_and_weeks",
+  "tests/test_forgebench_duration_type.py::test_milliseconds",
+  "tests/test_forgebench_duration_type.py::test_plain_number_is_seconds",
+  "tests/test_forgebench_duration_type.py::test_fractional_hours",
+  "tests/test_forgebench_duration_type.py::test_seconds_unit",
+  "tests/test_forgebench_duration_type.py::test_invalid_unit_rejected",
+  "tests/test_forgebench_duration_type.py::test_garbage_rejected",
+  "tests/test_forgebench_duration_type.py::test_convert_direct",
+  "tests/test_forgebench_duration_type.py::test_exported_class"
+]

@@ -1,0 +1,33 @@
+FF.                                                                      [100%]
+=================================== FAILURES ===================================
+_________________________ test_sections_group_commands _________________________
+
+    def test_sections_group_commands():
+        out = help_output(make_group())
+        i_commands = out.index("Commands")
+        i_plain = out.index("plain")
+        i_admin = out.index("Admin")
+        i_restart = out.index("restart")
+        i_backup = out.index("backup")
+        i_reports = out.index("Reports")
+        i_summary = out.index("summary")
+>       assert i_commands < i_plain < i_admin
+E       assert 206 < 88
+
+tests/test_forgebench_help_sections.py:45: AssertionError
+_______________________ test_default_section_comes_first _______________________
+
+    def test_default_section_comes_first():
+        out = help_output(make_group())
+>       assert out.index("Commands") < out.index("Admin") < out.index("Reports")
+E       AssertionError: assert 194 < 88
+E        +  where 194 = <built-in method index of str object at 0x70f32c43c8b0>('Commands')
+E        +    where <built-in method index of str object at 0x70f32c43c8b0> = 'Usage: cli [OPTIONS] COMMAND [ARGS]...\n\nOptions:\n  --help  Show this message and exit.\n\nAdmin:\n  backup   Back ...data.\n  restart  Restart the service.\n\nReports:\n  summary  Show a summary.\n\nCommands:\n  plain  Plain command.\n'.index
+E        +  and   88 = <built-in method index of str object at 0x70f32c43c8b0>('Admin')
+E        +    where <built-in method index of str object at 0x70f32c43c8b0> = 'Usage: cli [OPTIONS] COMMAND [ARGS]...\n\nOptions:\n  --help  Show this message and exit.\n\nAdmin:\n  backup   Back ...data.\n  restart  Restart the service.\n\nReports:\n  summary  Show a summary.\n\nCommands:\n  plain  Plain command.\n'.index
+
+tests/test_forgebench_help_sections.py:52: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_forgebench_help_sections.py::test_sections_group_commands
+FAILED tests/test_forgebench_help_sections.py::test_default_section_comes_first
+2 failed, 1 passed in 0.09s

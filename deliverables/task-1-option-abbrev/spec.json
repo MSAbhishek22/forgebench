@@ -1,0 +1,21 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "base_repo": "pallets/click",
+  "base_tag": "8.5.1",
+  "fail_to_pass": [
+    "tests/test_forgebench_option_abbrev.py::test_prefix_value_option",
+    "tests/test_forgebench_option_abbrev.py::test_prefix_with_equals",
+    "tests/test_forgebench_option_abbrev.py::test_prefix_int_option",
+    "tests/test_forgebench_option_abbrev.py::test_prefix_flag",
+    "tests/test_forgebench_option_abbrev.py::test_ambiguous_prefix_errors_and_names_candidates"
+  ],
+  "generator": "ForgeBench click_pipeline (SPECIFY -> IMPLEMENT -> TESTGEN -> VALIDATE -> PACKAGE)",
+  "pass_to_pass": [
+    "tests/test_parser.py::test_parser_default_prefixes",
+    "tests/test_parser.py::test_parser_collects_prefixes",
+    "tests/test_options.py::test_prefixes",
+    "tests/test_options.py::test_invalid_option"
+  ],
+  "task_id": "task-1-option-abbrev",
+  "title": "Accept unambiguous long-option prefixes"
+}

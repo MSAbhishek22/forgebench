@@ -1,0 +1,15 @@
+....F                                                                    [100%]
+=================================== FAILURES ===================================
+______________ test_ambiguous_prefix_errors_and_names_candidates _______________
+
+    def test_ambiguous_prefix_errors_and_names_candidates():
+        result = run(make_cli(), ["--co", "x"])
+        assert result.exit_code == 2, result.output
+>       assert "ambiguous" in result.output
+E       assert 'ambiguous' in "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: No such option '--co'. (Did you mean one of: '--color', '--count'?)\n"
+E        +  where "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: No such option '--co'. (Did you mean one of: '--color', '--count'?)\n" = <Result SystemExit(2)>.output
+
+tests/test_forgebench_option_abbrev.py:48: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_forgebench_option_abbrev.py::test_ambiguous_prefix_errors_and_names_candidates
+1 failed, 4 passed in 0.10s

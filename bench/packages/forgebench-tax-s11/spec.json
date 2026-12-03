@@ -1,0 +1,24 @@
+{
+  "family": "tax",
+  "module": "taxes",
+  "params": {
+    "default_bp": 500,
+    "rates_bp": {
+      "books": 2800,
+      "electronics": 500,
+      "home": 2800
+    }
+  },
+  "requirements": [
+    "The module `cartsathi/taxes.py` provides `tax_cents(cart)` and `taxed_total_cents(cart)`.",
+    "Tax rates by category: books at 28.00%, electronics at 5.00%, home at 28.00%.",
+    "Any category not listed above is taxed at the default rate of 5.00%.",
+    "Tax is computed per cart line (unit price x qty) and rounded half-up to whole cents per line: (line_total * rate_bp + 5000) // 10000. Line taxes are then summed.",
+    "`taxed_total_cents` returns subtotal + tax + shipping, where shipping is the repo's base rule on the pre-tax subtotal."
+  ],
+  "seed": 11,
+  "starting_commit": "13951fe3275650103e75c29f0a2485676b94a0c7",
+  "starting_repo": "CartSathi-core",
+  "task_id": "forgebench-tax-s11",
+  "title": "Category tax rates with a default rate"
+}

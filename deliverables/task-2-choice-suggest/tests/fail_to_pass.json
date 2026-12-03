@@ -1,0 +1,6 @@
+[
+  "tests/test_forgebench_choice_suggest.py::test_suggests_single_close_match",
+  "tests/test_forgebench_choice_suggest.py::test_suggests_other_close_match",
+  "tests/test_forgebench_choice_suggest.py::test_suggests_for_argument",
+  "tests/test_forgebench_choice_suggest.py::test_multiple_suggestions_listed"
+]

@@ -1,0 +1,58 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..d4afbb2 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -360,6 +360,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        allow_option_abbrev: bool | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -466,6 +467,16 @@ class Context:
+         if token_normalize_func is None and parent is not None:
+             token_normalize_func = parent.token_normalize_func
+ 
++        if allow_option_abbrev is None and parent is not None:
++            allow_option_abbrev = parent.allow_option_abbrev
++
++        #: Whether the parser accepts a long option typed as an
++        #: unambiguous prefix of its full name (for example ``--col``
++        #: for ``--color``). Off by default.
++        #:
++        #: .. versionadded:: 8.6
++        self.allow_option_abbrev = bool(allow_option_abbrev)
++
+         #: An optional normalization function for tokens.  This is
+         #: options, choices, commands etc.
+         self.token_normalize_func = token_normalize_func
+diff --git a/src/click/parser.py b/src/click/parser.py
+index 4fcbf7c..733a492 100644
+--- a/src/click/parser.py
++++ b/src/click/parser.py
+@@ -363,6 +363,24 @@ class _OptionParser:
+     def _match_long_opt(
+         self, opt: str, explicit_value: str | None, state: _ParsingState
+     ) -> None:
++        if opt not in self._long_opt:
++            if self.ctx is not None and self.ctx.allow_option_abbrev and opt:
++                matches = sorted(
++                    name for name in self._long_opt if name.startswith(opt)
++                )
++
++                if len(matches) == 1:
++                    opt = matches[0]
++                elif len(matches) > 1:
++                    raise BadOptionUsage(
++                        opt,
++                        _(
++                            "Option {name!r} is ambiguous, it matches:"
++                            " {matches}."
++                        ).format(name=opt, matches=", ".join(matches)),
++                        ctx=self.ctx,
++                    )
++
+         if opt not in self._long_opt:
+             raise NoSuchOption(opt, possibilities=self._long_opt, ctx=self.ctx)
+ 

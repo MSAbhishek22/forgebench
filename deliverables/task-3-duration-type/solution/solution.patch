@@ -1,0 +1,111 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..1b30a79 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,8 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import DURATION as DURATION
++from .types import Duration as Duration
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..70b1f5a 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,11 +4,13 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+ import uuid
+ from datetime import datetime
++from datetime import timedelta
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -590,6 +592,69 @@ class DateTime(ParamType[datetime]):
+         return "DateTime"
+ 
+ 
++class Duration(ParamType[timedelta]):
++    """A duration parameter type. Parses strings made of number+unit
++    components such as ``"1h30m"``, ``"45s"``, ``"2d"`` or ``"500ms"``
++    into a :class:`datetime.timedelta`. A bare number is a number of
++    seconds. Units: ``w`` (weeks), ``d`` (days), ``h`` (hours),
++    ``m`` (minutes), ``s`` (seconds), ``ms`` (milliseconds).
++
++    .. versionadded:: 8.6
++    """
++
++    name = "duration"
++
++    _part_re = re.compile(r"(\d+(?:\.\d+)?)\s*(ms|w|d|h|m|s)?")
++    _unit_seconds = {
++        "w": 7 * 24 * 60 * 60.0,
++        "d": 24 * 60 * 60.0,
++        "h": 60 * 60.0,
++        "m": 60.0,
++        "s": 1.0,
++        "ms": 0.001,
++    }
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> timedelta:
++        if isinstance(value, timedelta):
++            return value
++
++        if isinstance(value, (int, float)):
++            return timedelta(seconds=value)
++
++        rest = str(value).strip()
++        total_seconds = 0.0
++        parts = 0
++
++        while rest:
++            match = self._part_re.match(rest)
++
++            if match is None:
++                self.fail(
++                    _("{value!r} is not a valid duration.").format(value=value),
++                    param=param,
++                    ctx=ctx,
++                )
++
++            number, unit = match.groups()
++            total_seconds += float(number) * self._unit_seconds[unit or "s"]
++            parts += 1
++            rest = rest[match.end() :].strip()
++
++        if parts == 0:
++            self.fail(
++                _("{value!r} is not a valid duration.").format(value=value),
++                param=param,
++                ctx=ctx,
++            )
++
++        return timedelta(seconds=total_seconds)
++
++    def __repr__(self) -> str:
++        return "Duration()"
++
++
+ class _NumberParamTypeBase(
+     ParamType[_ValueT_co], t.Generic[_ValueT_contra, _ValueT_co]
+ ):
+@@ -1429,6 +1494,9 @@ BOOL: t.Final[BoolParamType] = BoolParamType()
+ #: A UUID parameter.
+ UUID: t.Final[UUIDParameterType] = UUIDParameterType()
+ 
++#: A duration parameter, parsed into a :class:`datetime.timedelta`.
++DURATION: t.Final[Duration] = Duration()
++
+ 
+ class OptionHelpExtra(t.TypedDict, total=False):
+     envvars: tuple[str, ...]

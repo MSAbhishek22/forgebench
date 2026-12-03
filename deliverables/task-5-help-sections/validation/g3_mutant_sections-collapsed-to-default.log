@@ -1,0 +1,37 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+_________________________ test_sections_group_commands _________________________
+
+    def test_sections_group_commands():
+        out = help_output(make_group())
+        i_commands = out.index("Commands")
+        i_plain = out.index("plain")
+>       i_admin = out.index("Admin")
+                  ^^^^^^^^^^^^^^^^^^
+E       ValueError: substring not found
+
+tests/test_forgebench_help_sections.py:40: ValueError
+_______________________ test_default_section_comes_first _______________________
+
+    def test_default_section_comes_first():
+        out = help_output(make_group())
+>       assert out.index("Commands") < out.index("Admin") < out.index("Reports")
+                                       ^^^^^^^^^^^^^^^^^^
+E       ValueError: substring not found
+
+tests/test_forgebench_help_sections.py:52: ValueError
+______________________ test_section_headings_appear_once _______________________
+
+    def test_section_headings_appear_once():
+        out = help_output(make_group())
+>       assert out.count("Admin") == 1
+E       AssertionError: assert 0 == 1
+E        +  where 0 = <built-in method count of str object at 0x7a7f71e0af30>('Admin')
+E        +    where <built-in method count of str object at 0x7a7f71e0af30> = 'Usage: cli [OPTIONS] COMMAND [ARGS]...\n\nOptions:\n  --help  Show this message and exit.\n\nCommands:\n  backup   Back up the data.\n  plain    Plain command.\n  restart  Restart the service.\n  summary  Show a summary.\n'.count
+
+tests/test_forgebench_help_sections.py:57: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_forgebench_help_sections.py::test_sections_group_commands
+FAILED tests/test_forgebench_help_sections.py::test_default_section_comes_first
+FAILED tests/test_forgebench_help_sections.py::test_section_headings_appear_once
+3 failed in 0.10s

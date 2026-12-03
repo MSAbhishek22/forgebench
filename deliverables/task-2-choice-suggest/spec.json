@@ -1,0 +1,19 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "base_repo": "pallets/click",
+  "base_tag": "8.5.1",
+  "fail_to_pass": [
+    "tests/test_forgebench_choice_suggest.py::test_suggests_single_close_match",
+    "tests/test_forgebench_choice_suggest.py::test_suggests_other_close_match",
+    "tests/test_forgebench_choice_suggest.py::test_suggests_for_argument",
+    "tests/test_forgebench_choice_suggest.py::test_multiple_suggestions_listed"
+  ],
+  "generator": "ForgeBench click_pipeline (SPECIFY -> IMPLEMENT -> TESTGEN -> VALIDATE -> PACKAGE)",
+  "pass_to_pass": [
+    "tests/test_types/test_Choice.py::test_choice_get_invalid_choice_message",
+    "tests/test_options.py::test_invalid_option",
+    "tests/test_options.py::test_prefixes"
+  ],
+  "task_id": "task-2-choice-suggest",
+  "title": "Suggest close matches for invalid Choice values"
+}

@@ -1,0 +1,435 @@
+{
+  "bench": "ForgeBench-24",
+  "g2_discrimination": 24,
+  "mutant_kill_rate": 1.0,
+  "mutants_killed": 74,
+  "mutants_total": 74,
+  "packages": 24,
+  "packages_all_gates_pass": 24,
+  "per_family": {
+    "bxgy": {
+      "all_gates_pass": 4,
+      "mutants_killed": 12,
+      "mutants_total": 12,
+      "packages": 4
+    },
+    "discount": {
+      "all_gates_pass": 4,
+      "mutants_killed": 14,
+      "mutants_total": 14,
+      "packages": 4
+    },
+    "expiry": {
+      "all_gates_pass": 4,
+      "mutants_killed": 12,
+      "mutants_total": 12,
+      "packages": 4
+    },
+    "loyalty": {
+      "all_gates_pass": 4,
+      "mutants_killed": 12,
+      "mutants_total": 12,
+      "packages": 4
+    },
+    "shipping": {
+      "all_gates_pass": 4,
+      "mutants_killed": 12,
+      "mutants_total": 12,
+      "packages": 4
+    },
+    "tax": {
+      "all_gates_pass": 4,
+      "mutants_killed": 12,
+      "mutants_total": 12,
+      "packages": 4
+    }
+  },
+  "regression_breaks": 0,
+  "reproducible": 24,
+  "rows": [
+    {
+      "all_gates_pass": true,
+      "family": "bxgy",
+      "gates": {
+        "G1_reference_passes_feature_tests": true,
+        "G2_untouched_repo_fails_feature_tests": true,
+        "G3_mutants_killed": true,
+        "G4_existing_suite_still_passes": true
+      },
+      "mutants_killed": 3,
+      "mutants_total": 3,
+      "reproducible": true,
+      "seed": 11,
+      "task_id": "forgebench-bxgy-s11",
+      "tree_hash": "35f3f3cf77190468e112f00bbd5e5d0c066289bde6ca685a37eb4a9bcf300998"
+    },
+    {
+      "all_gates_pass": true,
+      "family": "bxgy",
+      "gates": {
+        "G1_reference_passes_feature_tests": true,
+        "G2_untouched_repo_fails_feature_tests": true,
+        "G3_mutants_killed": true,
+        "G4_existing_suite_still_passes": true
+      },
+      "mutants_killed": 3,
+      "mutants_total": 3,
+      "reproducible": true,
+      "seed": 22,
+      "task_id": "forgebench-bxgy-s22",
+      "tree_hash": "fd82213b0f1009a4ce5ad9306c8eefe5fd73bb0d00b1dbc1c6dcb523b59efe77"
+    },
+    {
+      "all_gates_pass": true,
+      "family": "bxgy",
+      "gates": {
+        "G1_reference_passes_feature_tests": true,
+        "G2_untouched_repo_fails_feature_tests": true,
+        "G3_mutants_killed": true,
+        "G4_existing_suite_still_passes": true
+      },
+      "mutants_killed": 3,
+      "mutants_total": 3,
+      "reproducible": true,
+      "seed": 33,
+      "task_id": "forgebench-bxgy-s33",
+      "tree_hash": "e454b3e21828c72bc397cc611ba8f07c51a5249a4a64c6468e35605c7efb7611"
+    },
+    {
+      "all_gates_pass": true,
+      "family": "bxgy",
+      "gates": {
+        "G1_reference_passes_feature_tests": true,
+        "G2_untouched_repo_fails_feature_tests": true,
+        "G3_mutants_killed": true,
+        "G4_existing_suite_still_passes": true
+      },
+      "mutants_killed": 3,
+      "mutants_total": 3,
+      "reproducible": true,
+      "seed": 44,
+      "task_id": "forgebench-bxgy-s44",
+      "tree_hash": "c40a32b8eef32d03b1f598e66e07e0ec794bc61370f6d4d604258bed23441457"
+    },
+    {
+      "all_gates_pass": true,
+      "family": "discount",
+      "gates": {
+        "G1_reference_passes_feature_tests": true,
+        "G2_untouched_repo_fails_feature_tests": true,
+        "G3_mutants_killed": true,
+        "G4_existing_suite_still_passes": true
+      },
+      "mutants_killed": 3,
+      "mutants_total": 3,
+      "reproducible": true,
+      "seed": 11,
+      "task_id": "forgebench-discount-s11",
+      "tree_hash": "d3758103b7c8fe2b07d63279f3d6209e06e4308cea43198d3e75e7068523b727"
+    },
+    {
+      "all_gates_pass": true,
+      "family": "discount",
+      "gates": {
+        "G1_reference_passes_feature_tests": true,
+        "G2_untouched_repo_fails_feature_tests": true,
+        "G3_mutants_killed": true,
+        "G4_existing_suite_still_passes": true
+      },
+      "mutants_killed": 4,
+      "mutants_total": 4,
+      "reproducible": true,
+      "seed": 22,
+      "task_id": "forgebench-discount-s22",
+      "tree_hash": "c5dd3d32aa5ff426777fff27e5517c23bff6d4b344ac07224cf64f205a7f7a58"
+    },
+    {
+      "all_gates_pass": true,
+      "family": "discount",
+      "gates": {
+        "G1_reference_passes_feature_tests": true,
+        "G2_untouched_repo_fails_feature_tests": true,
+        "G3_mutants_killed": true,
+        "G4_existing_suite_still_passes": true
+      },
+      "mutants_killed": 3,
+      "mutants_total": 3,
+      "reproducible": true,
+      "seed": 33,
+      "task_id": "forgebench-discount-s33",
+      "tree_hash": "935f33bbe68a0c115ec6fcfd3b77f8fd069cd3fef745ed21ff50743e8617aa27"
+    },
+    {
+      "all_gates_pass": true,
+      "family": "discount",
+      "gates": {
+        "G1_reference_passes_feature_tests": true,
+        "G2_untouched_repo_fails_feature_tests": true,
+        "G3_mutants_killed": true,
+        "G4_existing_suite_still_passes": true
+      },
+      "mutants_killed": 4,
+      "mutants_total": 4,
+      "reproducible": true,
+      "seed": 44,
+      "task_id": "forgebench-discount-s44",
+      "tree_hash": "ba25951a8eb7b480ff548383d0fa5d7232a9c2ccf99bc96113ff9b5ff03b3177"
+    },
+    {
+      "all_gates_pass": true,
+      "family": "expiry",
+      "gates": {
+        "G1_reference_passes_feature_tests": true,
+        "G2_untouched_repo_fails_feature_tests": true,
+        "G3_mutants_killed": true,
+        "G4_existing_suite_still_passes": true
+      },
+      "mutants_killed": 3,
+      "mutants_total": 3,
+      "reproducible": true,
+      "seed": 11,
+      "task_id": "forgebench-expiry-s11",
+      "tree_hash": "f51b84d1c3e7bdad9fbfdb1c073f722cee74c5dec77d462ac93d1efca69859b8"
+    },
+    {
+      "all_gates_pass": true,
+      "family": "expiry",
+      "gates": {
+        "G1_reference_passes_feature_tests": true,
+        "G2_untouched_repo_fails_feature_tests": true,
+        "G3_mutants_killed": true,
+        "G4_existing_suite_still_passes": true
+      },
+      "mutants_killed": 3,
+      "mutants_total": 3,
+      "reproducible": true,
+      "seed": 22,
+      "task_id": "forgebench-expiry-s22",
+      "tree_hash": "6f37a4a89ca508631143f00f21a5b244598133313e59662f1cfe48cdb97970d1"
+    },
+    {
+      "all_gates_pass": true,
+      "family": "expiry",
+      "gates": {
+        "G1_reference_passes_feature_tests": true,
+        "G2_untouched_repo_fails_feature_tests": true,
+        "G3_mutants_killed": true,
+        "G4_existing_suite_still_passes": true
+      },
+      "mutants_killed": 3,
+      "mutants_total": 3,
+      "reproducible": true,
+      "seed": 33,
+      "task_id": "forgebench-expiry-s33",
+      "tree_hash": "fe803154ca67f1360336bfd356fbcf35b3dedaac3f3f1646a1965c93d48e5c16"
+    },
+    {
+      "all_gates_pass": true,
+      "family": "expiry",
+      "gates": {
+        "G1_reference_passes_feature_tests": true,
+        "G2_untouched_repo_fails_feature_tests": true,
+        "G3_mutants_killed": true,
+        "G4_existing_suite_still_passes": true
+      },
+      "mutants_killed": 3,
+      "mutants_total": 3,
+      "reproducible": true,
+      "seed": 44,
+      "task_id": "forgebench-expiry-s44",
+      "tree_hash": "a0454d72f719915cad5d2edb4e969f6c21b312e0df64203dbae691a22456f630"
+    },
+    {
+      "all_gates_pass": true,
+      "family": "loyalty",
+      "gates": {
+        "G1_reference_passes_feature_tests": true,
+        "G2_untouched_repo_fails_feature_tests": true,
+        "G3_mutants_killed": true,
+        "G4_existing_suite_still_passes": true
+      },
+      "mutants_killed": 3,
+      "mutants_total": 3,
+      "reproducible": true,
+      "seed": 11,
+      "task_id": "forgebench-loyalty-s11",
+      "tree_hash": "ab4fb5335385b8742acf4b6214642ca1c728afbdaf050cb72b21d5e7afb3628b"
+    },
+    {
+      "all_gates_pass": true,
+      "family": "loyalty",
+      "gates": {
+        "G1_reference_passes_feature_tests": true,
+        "G2_untouched_repo_fails_feature_tests": true,
+        "G3_mutants_killed": true,
+        "G4_existing_suite_still_passes": true
+      },
+      "mutants_killed": 3,
+      "mutants_total": 3,
+      "reproducible": true,
+      "seed": 22,
+      "task_id": "forgebench-loyalty-s22",
+      "tree_hash": "cd2ae4ba7b42a0006e2586ec2e6d28e1f9ac9c7255dcee348788d3f5f4ed2e8a"
+    },
+    {
+      "all_gates_pass": true,
+      "family": "loyalty",
+      "gates": {
+        "G1_reference_passes_feature_tests": true,
+        "G2_untouched_repo_fails_feature_tests": true,
+        "G3_mutants_killed": true,
+        "G4_existing_suite_still_passes": true
+      },
+      "mutants_killed": 3,
+      "mutants_total": 3,
+      "reproducible": true,
+      "seed": 33,
+      "task_id": "forgebench-loyalty-s33",
+      "tree_hash": "d2856f1fff28f67a31e3799bc6e84d90d5f6a4fd83998ccf88f4386db20549c5"
+    },
+    {
+      "all_gates_pass": true,
+      "family": "loyalty",
+      "gates": {
+        "G1_reference_passes_feature_tests": true,
+        "G2_untouched_repo_fails_feature_tests": true,
+        "G3_mutants_killed": true,
+        "G4_existing_suite_still_passes": true
+      },
+      "mutants_killed": 3,
+      "mutants_total": 3,
+      "reproducible": true,
+      "seed": 44,
+      "task_id": "forgebench-loyalty-s44",
+      "tree_hash": "f5888cbb36d029e9344c245692256706176d0b650d01d1ac2176639fc72e5226"
+    },
+    {
+      "all_gates_pass": true,
+      "family": "shipping",
+      "gates": {
+        "G1_reference_passes_feature_tests": true,
+        "G2_untouched_repo_fails_feature_tests": true,
+        "G3_mutants_killed": true,
+        "G4_existing_suite_still_passes": true
+      },
+      "mutants_killed": 3,
+      "mutants_total": 3,
+      "reproducible": true,
+      "seed": 11,
+      "task_id": "forgebench-shipping-s11",
+      "tree_hash": "4de6daa91f56813f41683752949798dc46b7f0a231fd4fce31efff61cc2356a8"
+    },
+    {
+      "all_gates_pass": true,
+      "family": "shipping",
+      "gates": {
+        "G1_reference_passes_feature_tests": true,
+        "G2_untouched_repo_fails_feature_tests": true,
+        "G3_mutants_killed": true,
+        "G4_existing_suite_still_passes": true
+      },
+      "mutants_killed": 3,
+      "mutants_total": 3,
+      "reproducible": true,
+      "seed": 22,
+      "task_id": "forgebench-shipping-s22",
+      "tree_hash": "13234dee6e5132eefd59b8446dfd442e7372d54a426843e41f9875a76b748c2b"
+    },
+    {
+      "all_gates_pass": true,
+      "family": "shipping",
+      "gates": {
+        "G1_reference_passes_feature_tests": true,
+        "G2_untouched_repo_fails_feature_tests": true,
+        "G3_mutants_killed": true,
+        "G4_existing_suite_still_passes": true
+      },
+      "mutants_killed": 3,
+      "mutants_total": 3,
+      "reproducible": true,
+      "seed": 33,
+      "task_id": "forgebench-shipping-s33",
+      "tree_hash": "26d2ac519bf404df504d806a99ccd28748cf24e1bd2404229b2f841d173fb295"
+    },
+    {
+      "all_gates_pass": true,
+      "family": "shipping",
+      "gates": {
+        "G1_reference_passes_feature_tests": true,
+        "G2_untouched_repo_fails_feature_tests": true,
+        "G3_mutants_killed": true,
+        "G4_existing_suite_still_passes": true
+      },
+      "mutants_killed": 3,
+      "mutants_total": 3,
+      "reproducible": true,
+      "seed": 44,
+      "task_id": "forgebench-shipping-s44",
+      "tree_hash": "f44d339b12547f9d61f4a828443cd0b8a845b7b2423f6a3cacabb113bb1dfe5b"
+    },
+    {
+      "all_gates_pass": true,
+      "family": "tax",
+      "gates": {
+        "G1_reference_passes_feature_tests": true,
+        "G2_untouched_repo_fails_feature_tests": true,
+        "G3_mutants_killed": true,
+        "G4_existing_suite_still_passes": true
+      },
+      "mutants_killed": 3,
+      "mutants_total": 3,
+      "reproducible": true,
+      "seed": 11,
+      "task_id": "forgebench-tax-s11",
+      "tree_hash": "185c64134d62a59573a07cfb21b036d1326ed2e4c223c71a3fd6bd6864700f30"
+    },
+    {
+      "all_gates_pass": true,
+      "family": "tax",
+      "gates": {
+        "G1_reference_passes_feature_tests": true,
+        "G2_untouched_repo_fails_feature_tests": true,
+        "G3_mutants_killed": true,
+        "G4_existing_suite_still_passes": true
+      },
+      "mutants_killed": 3,
+      "mutants_total": 3,
+      "reproducible": true,
+      "seed": 22,
+      "task_id": "forgebench-tax-s22",
+      "tree_hash": "d3b8a60193556a32e1b05dc4566cd7a79dc3dbae3d443c667151b55243d9f083"
+    },
+    {
+      "all_gates_pass": true,
+      "family": "tax",
+      "gates": {
+        "G1_reference_passes_feature_tests": true,
+        "G2_untouched_repo_fails_feature_tests": true,
+        "G3_mutants_killed": true,
+        "G4_existing_suite_still_passes": true
+      },
+      "mutants_killed": 3,
+      "mutants_total": 3,
+      "reproducible": true,
+      "seed": 33,
+      "task_id": "forgebench-tax-s33",
+      "tree_hash": "ac38502383716e755e67d06422cac68af3a1c46ed9e29da9bf9cbc07476c1394"
+    },
+    {
+      "all_gates_pass": true,
+      "family": "tax",
+      "gates": {
+        "G1_reference_passes_feature_tests": true,
+        "G2_untouched_repo_fails_feature_tests": true,
+        "G3_mutants_killed": true,
+        "G4_existing_suite_still_passes": true
+      },
+      "mutants_killed": 3,
+      "mutants_total": 3,
+      "reproducible": true,
+      "seed": 44,
+      "task_id": "forgebench-tax-s44",
+      "tree_hash": "e5d1284ce136e241e9d5c8f5a1929fe0f3c2ab6acd13bfd921b0d4a19a58269e"
+    }
+  ]
+}

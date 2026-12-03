@@ -1,0 +1,17 @@
+...F......                                                               [100%]
+=================================== FAILURES ===================================
+_________________________ test_plain_number_is_seconds _________________________
+
+    def test_plain_number_is_seconds():
+        result = run(["--wait", "45"])
+        assert result.exit_code == 0, result.output
+>       assert result.output.strip() == "45.0"
+E       AssertionError: assert '2700.0' == '45.0'
+E         
+E         - 45.0
+E         + 2700.0
+
+tests/test_forgebench_duration_type.py:41: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_forgebench_duration_type.py::test_plain_number_is_seconds
+1 failed, 9 passed in 0.12s

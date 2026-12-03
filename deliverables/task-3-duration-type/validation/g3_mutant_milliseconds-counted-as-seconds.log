@@ -1,0 +1,17 @@
+..F.......                                                               [100%]
+=================================== FAILURES ===================================
+______________________________ test_milliseconds _______________________________
+
+    def test_milliseconds():
+        result = run(["--wait", "500ms"])
+        assert result.exit_code == 0, result.output
+>       assert result.output.strip() == "0.5"
+E       AssertionError: assert '500.0' == '0.5'
+E         
+E         - 0.5
+E         + 500.0
+
+tests/test_forgebench_duration_type.py:35: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_forgebench_duration_type.py::test_milliseconds - AssertionE...
+1 failed, 9 passed in 0.13s

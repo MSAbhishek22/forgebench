@@ -1,0 +1,27 @@
+# Validation evidence — task-3-duration-type
+
+Generated and validated by ForgeBench. Every number below comes from a real pytest subprocess run in a fresh clone of the base repository at the pinned commit (full outputs in `validation/`).
+
+- Base repo: pallets/click @ cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 (release 8.5.1)
+- fail_to_pass: 10 tests · pass_to_pass: 3 tests
+
+## Four gates
+
+| Gate | Result | Detail |
+|---|---|---|
+| G1 reference passes feature tests | PASS | 13 passed, 0 failed, 0 errors |
+| G2 untouched base fails feature tests | PASS | 10 failed + 0 errors of 10 fail_to_pass; 3 pass_to_pass passed |
+| G3 mutants killed | PASS | 3 of 3 killed |
+| G4 full upstream suite still passes | PASS | 2434 passed, 0 failed, 0 errors, 24 skipped |
+
+## Mutants (spec-derived breaks of the reference)
+
+| Mutant | Rule it breaks | Killed |
+|---|---|---|
+| minutes-counted-as-seconds | the m unit must scale by 60 seconds | PASS |
+| milliseconds-counted-as-seconds | the ms unit must scale by 0.001 seconds | PASS |
+| bare-number-counted-as-minutes | a component without a unit is a number of seconds | PASS |
+
+**All gates pass: PASS**
+
+Note: Harbor itself is not installed in the build environment, so this is local validation evidence produced by the ForgeBench pipeline in the Harbor package layout — not output of the Harbor runner.

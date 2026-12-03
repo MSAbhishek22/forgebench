@@ -1,0 +1,8 @@
+id: forgebench-tax-s22
+title: Category tax rates with a default rate
+family: tax
+seed: 22
+starting_repo: CartSathi-core
+starting_commit: 13951fe3275650103e75c29f0a2485676b94a0c7
+feature_module: cartsathi/taxes.py
+generator: ForgeBench

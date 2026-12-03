@@ -1,0 +1,34 @@
+{
+  "family": "shipping",
+  "module": "shipping_tiers",
+  "params": {
+    "bands": [
+      [
+        0,
+        699
+      ],
+      [
+        5000,
+        299
+      ],
+      [
+        15000,
+        0
+      ]
+    ],
+    "oversize_category": "electronics",
+    "oversize_per_unit_cents": 200
+  },
+  "requirements": [
+    "The module `cartsathi/shipping_tiers.py` provides `tiered_shipping_cents(cart)` and `tiered_total_cents(cart)`. These replace the repo's base shipping rule for carts that use them.",
+    "An empty cart ships for 0.",
+    "Otherwise the base fee depends on the subtotal band: below 5000 cents the fee is 699 cents; from 5000 up to 15000 cents the fee is 299 cents; from 15000 cents up the fee is 0 cents.",
+    "On top of the base fee, every unit of a `electronics` item adds a 200-cent oversize surcharge.",
+    "`tiered_total_cents` returns subtotal + tiered shipping."
+  ],
+  "seed": 11,
+  "starting_commit": "13951fe3275650103e75c29f0a2485676b94a0c7",
+  "starting_repo": "CartSathi-core",
+  "task_id": "forgebench-shipping-s11",
+  "title": "Spend-tier shipping with oversize surcharge"
+}

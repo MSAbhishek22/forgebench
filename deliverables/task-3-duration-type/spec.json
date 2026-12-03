@@ -1,0 +1,25 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "base_repo": "pallets/click",
+  "base_tag": "8.5.1",
+  "fail_to_pass": [
+    "tests/test_forgebench_duration_type.py::test_compound_hours_minutes",
+    "tests/test_forgebench_duration_type.py::test_days_and_weeks",
+    "tests/test_forgebench_duration_type.py::test_milliseconds",
+    "tests/test_forgebench_duration_type.py::test_plain_number_is_seconds",
+    "tests/test_forgebench_duration_type.py::test_fractional_hours",
+    "tests/test_forgebench_duration_type.py::test_seconds_unit",
+    "tests/test_forgebench_duration_type.py::test_invalid_unit_rejected",
+    "tests/test_forgebench_duration_type.py::test_garbage_rejected",
+    "tests/test_forgebench_duration_type.py::test_convert_direct",
+    "tests/test_forgebench_duration_type.py::test_exported_class"
+  ],
+  "generator": "ForgeBench click_pipeline (SPECIFY -> IMPLEMENT -> TESTGEN -> VALIDATE -> PACKAGE)",
+  "pass_to_pass": [
+    "tests/test_types/test_Choice.py::test_choice_get_invalid_choice_message",
+    "tests/test_types/test_convert_type.py::test_type_inferred_from_nested_sequence_default",
+    "tests/test_options.py::test_prefixes"
+  ],
+  "task_id": "task-3-duration-type",
+  "title": "Add a Duration parameter type"
+}

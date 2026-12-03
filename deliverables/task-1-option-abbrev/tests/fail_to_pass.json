@@ -1,0 +1,7 @@
+[
+  "tests/test_forgebench_option_abbrev.py::test_prefix_value_option",
+  "tests/test_forgebench_option_abbrev.py::test_prefix_with_equals",
+  "tests/test_forgebench_option_abbrev.py::test_prefix_int_option",
+  "tests/test_forgebench_option_abbrev.py::test_prefix_flag",
+  "tests/test_forgebench_option_abbrev.py::test_ambiguous_prefix_errors_and_names_candidates"
+]

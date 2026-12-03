@@ -1,0 +1,42 @@
+FFF.                                                                     [100%]
+=================================== FAILURES ===================================
+_______________________ test_suggests_single_close_match _______________________
+
+    def test_suggests_single_close_match():
+        result = run(make_option_cli(), ["--fruit", "aple"])
+        assert result.exit_code == 2, result.output
+>       assert "Did you mean 'apple'?" in result.output
+E       assert "Did you mean 'apple'?" in "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--fruit': 'aple' is not one of 'apple', 'banana', 'cherry'. Did you mean one of: 'apple'?\n"
+E        +  where "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--fruit': 'aple' is not one of 'apple', 'banana', 'cherry'. Did you mean one of: 'apple'?\n" = <Result SystemExit(2)>.output
+
+tests/test_forgebench_choice_suggest.py:22: AssertionError
+_______________________ test_suggests_other_close_match ________________________
+
+    def test_suggests_other_close_match():
+        result = run(make_option_cli(), ["--fruit", "banan"])
+        assert result.exit_code == 2, result.output
+>       assert "Did you mean 'banana'?" in result.output
+E       assert "Did you mean 'banana'?" in "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--fruit': 'banan' is not one of 'apple', 'banana', 'cherry'. Did you mean one of: 'banana'?\n"
+E        +  where "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--fruit': 'banan' is not one of 'apple', 'banana', 'cherry'. Did you mean one of: 'banana'?\n" = <Result SystemExit(2)>.output
+
+tests/test_forgebench_choice_suggest.py:28: AssertionError
+__________________________ test_suggests_for_argument __________________________
+
+    def test_suggests_for_argument():
+        @click.command()
+        @click.argument("action", type=click.Choice(["start", "stop", "pause"]))
+        def cli(action):
+            click.echo(action)
+    
+        result = run(cli, ["strat"])
+        assert result.exit_code == 2, result.output
+>       assert "Did you mean 'start'?" in result.output
+E       assert "Did you mean 'start'?" in "Usage: cli [OPTIONS] {start|stop|pause}\nTry 'cli --help' for help.\n\nError: Invalid value for '{start|stop|pause}': 'strat' is not one of 'start', 'stop', 'pause'. Did you mean one of: 'start'?\n"
+E        +  where "Usage: cli [OPTIONS] {start|stop|pause}\nTry 'cli --help' for help.\n\nError: Invalid value for '{start|stop|pause}': 'strat' is not one of 'start', 'stop', 'pause'. Did you mean one of: 'start'?\n" = <Result SystemExit(2)>.output
+
+tests/test_forgebench_choice_suggest.py:39: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_forgebench_choice_suggest.py::test_suggests_single_close_match
+FAILED tests/test_forgebench_choice_suggest.py::test_suggests_other_close_match
+FAILED tests/test_forgebench_choice_suggest.py::test_suggests_for_argument - ...
+3 failed, 1 passed in 0.10s

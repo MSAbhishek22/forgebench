@@ -1,0 +1,22 @@
+{
+  "family": "loyalty",
+  "module": "loyalty",
+  "params": {
+    "earn_block_cents": 1000,
+    "max_redeem_percent": 30,
+    "point_value_cents": 50
+  },
+  "requirements": [
+    "The module `cartsathi/loyalty.py` provides `earn_points(cart)`, `redeem_discount_cents(cart, points_balance, points_to_redeem)` and `redeem_total_cents(cart, points_balance, points_to_redeem)`.",
+    "Earning: a cart earns 1 point per complete 1000 cents of its subtotal (shipping is not counted). A part-block earns nothing.",
+    "Redeeming: each point is worth 50 cents.",
+    "The redemption discount is capped at 30% of the cart subtotal.",
+    "Redeeming more points than the balance, or a negative number of points, raises `ValueError`.",
+    "`redeem_total_cents` returns subtotal - redemption discount + shipping, where shipping follows the repo's base rule applied to the discounted subtotal (free when that amount is 0 or at least 10000 cents, otherwise 499 cents)."
+  ],
+  "seed": 11,
+  "starting_commit": "13951fe3275650103e75c29f0a2485676b94a0c7",
+  "starting_repo": "CartSathi-core",
+  "task_id": "forgebench-loyalty-s11",
+  "title": "Loyalty points with earn blocks and a redemption cap"
+}

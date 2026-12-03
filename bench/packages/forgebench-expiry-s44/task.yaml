@@ -1,0 +1,8 @@
+id: forgebench-expiry-s44
+title: Cart reservations with an expiry timer
+family: expiry
+seed: 44
+starting_repo: CartSathi-core
+starting_commit: 13951fe3275650103e75c29f0a2485676b94a0c7
+feature_module: cartsathi/reservations.py
+generator: ForgeBench

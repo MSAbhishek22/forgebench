@@ -1,0 +1,48 @@
+FFF..                                                                    [100%]
+=================================== FAILURES ===================================
+_________________________ test_invoke_via_first_alias __________________________
+
+    def test_invoke_via_first_alias():
+        result = run(["ls"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: Usage: cli [OPTIONS] COMMAND [ARGS]...
+E         Try 'cli --help' for help.
+E         
+E         Error: No such command 'ls'.
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+tests/test_forgebench_command_aliases.py:28: AssertionError
+_________________________ test_invoke_via_second_alias _________________________
+
+    def test_invoke_via_second_alias():
+        result = run(["dir"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: Usage: cli [OPTIONS] COMMAND [ARGS]...
+E         Try 'cli --help' for help.
+E         
+E         Error: No such command 'dir'.
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+tests/test_forgebench_command_aliases.py:34: AssertionError
+_____________________ test_alias_resolves_to_same_command ______________________
+
+    def test_alias_resolves_to_same_command():
+        cli = make_group()
+        ctx = click.Context(cli)
+>       assert cli.get_command(ctx, "ls") is cli.get_command(ctx, "list-items")
+E       AssertionError: assert None is <Command list-items>
+E        +  where None = get_command(<click.core.Context object at 0x7a7bef413cb0>, 'ls')
+E        +    where get_command = <Group cli>.get_command
+E        +  and   <Command list-items> = get_command(<click.core.Context object at 0x7a7bef413cb0>, 'list-items')
+E        +    where get_command = <Group cli>.get_command
+
+tests/test_forgebench_command_aliases.py:47: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_forgebench_command_aliases.py::test_invoke_via_first_alias
+FAILED tests/test_forgebench_command_aliases.py::test_invoke_via_second_alias
+FAILED tests/test_forgebench_command_aliases.py::test_alias_resolves_to_same_command
+3 failed, 2 passed in 0.11s

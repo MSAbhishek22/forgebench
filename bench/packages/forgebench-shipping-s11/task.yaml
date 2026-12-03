@@ -1,0 +1,8 @@
+id: forgebench-shipping-s11
+title: Spend-tier shipping with oversize surcharge
+family: shipping
+seed: 11
+starting_repo: CartSathi-core
+starting_commit: 13951fe3275650103e75c29f0a2485676b94a0c7
+feature_module: cartsathi/shipping_tiers.py
+generator: ForgeBench

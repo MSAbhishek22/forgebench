@@ -1,0 +1,20 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "base_repo": "pallets/click",
+  "base_tag": "8.5.1",
+  "fail_to_pass": [
+    "tests/test_forgebench_command_aliases.py::test_invoke_via_first_alias",
+    "tests/test_forgebench_command_aliases.py::test_invoke_via_second_alias",
+    "tests/test_forgebench_command_aliases.py::test_alias_resolves_to_same_command",
+    "tests/test_forgebench_command_aliases.py::test_aliases_not_listed_in_help",
+    "tests/test_forgebench_command_aliases.py::test_list_commands_canonical_only"
+  ],
+  "generator": "ForgeBench click_pipeline (SPECIFY -> IMPLEMENT -> TESTGEN -> VALIDATE -> PACKAGE)",
+  "pass_to_pass": [
+    "tests/test_commands.py::test_other_command_invoke",
+    "tests/test_commands.py::test_other_command_forward",
+    "tests/test_commands.py::test_command_no_args_is_help"
+  ],
+  "task_id": "task-4-command-aliases",
+  "title": "Let group commands have aliases"
+}

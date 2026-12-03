@@ -1,0 +1,5 @@
+[
+  "tests/test_types/test_Choice.py::test_choice_get_invalid_choice_message",
+  "tests/test_options.py::test_invalid_option",
+  "tests/test_options.py::test_prefixes"
+]
